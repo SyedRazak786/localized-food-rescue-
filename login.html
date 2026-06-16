@@ -1,0 +1,302 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login | Localized Food Rescue</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#e8fff0,#fff6eb);
+}
+
+.login-page{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:120px 20px;
+}
+
+.login-container{
+    width:100%;
+    max-width:1200px;
+}
+
+.login-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.login-title h1{
+    color:#27ae60;
+    font-size:42px;
+}
+
+.login-title p{
+    color:#666;
+}
+
+.role-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.role-card{
+    background:white;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.role-card:hover{
+    transform:translateY(-10px);
+}
+
+.role-card h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#ff7b00;
+}
+
+.role-card i{
+    font-size:45px;
+    color:#27ae60;
+    display:block;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    outline:none;
+}
+
+.btn-box{
+    display:flex;
+    gap:10px;
+}
+
+.login-btn-role,
+.register-btn-role{
+    flex:1;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    cursor:pointer;
+    color:white;
+    font-weight:600;
+}
+
+.login-btn-role{
+    background:#27ae60;
+}
+
+.register-btn-role{
+    background:#ff7b00;
+}
+
+.back-home{
+    text-align:center;
+    margin-top:30px;
+}
+
+.back-home a{
+    text-decoration:none;
+    color:#27ae60;
+    font-weight:600;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<section class="login-page">
+
+<div class="login-container">
+
+    <div class="login-title">
+        <h1>Welcome Back</h1>
+        <p>Login to continue helping the community</p>
+    </div>
+
+    <div class="role-grid">
+
+        <!-- DONOR -->
+        <div class="role-card">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            <h2>Donor</h2>
+
+            <div class="input-group">
+                <input type="email" placeholder="Email">
+            </div>
+
+            <div class="input-group">
+                <input type="password" placeholder="Password">
+            </div>
+
+            <div class="btn-box">
+
+                <button class="login-btn-role" onclick="donorLogin()">
+                    Login
+                </button>
+
+                <button class="register-btn-role"
+                onclick="window.location.href='register.html'">
+                    Register
+                </button>
+
+            </div>
+        </div>
+
+        <!-- TAKER -->
+        <div class="role-card">
+            <i class="fa-solid fa-bowl-food"></i>
+            <h2>Taker</h2>
+
+            <div class="input-group">
+                <input type="email" placeholder="Email">
+            </div>
+
+            <div class="input-group">
+                <input type="password" placeholder="Password">
+            </div>
+
+            <div class="btn-box">
+
+                <button class="login-btn-role" onclick="takerLogin()">
+                    Login
+                </button>
+
+                <button class="register-btn-role"
+                onclick="window.location.href='register.html'">
+                    Register
+                </button>
+
+            </div>
+        </div>
+
+        <!-- VOLUNTEER -->
+        <div class="role-card">
+            <i class="fa-solid fa-people-group"></i>
+            <h2>Volunteer</h2>
+
+            <div class="input-group">
+                <input type="email" placeholder="Email">
+            </div>
+
+            <div class="input-group">
+                <input type="password" placeholder="Password">
+            </div>
+
+            <div class="btn-box">
+
+                <button class="login-btn-role" onclick="volunteerLogin()">
+                    Login
+                </button>
+
+                <button class="register-btn-role"
+                onclick="window.location.href='register.html'">
+                    Register
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+    <div class="back-home">
+        <a href="index.html">← Back to Home</a>
+    </div>
+
+</div>
+
+</section>
+
+<!-- Firebase -->
+<script type="module" src="firebase.js"></script>
+
+<!-- LOGIN LOGIC -->
+<script type="module">
+import { auth } from "./firebase.js";
+import {
+    signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+
+
+// DONOR LOGIN
+window.donorLogin = async function(){
+
+    const card = document.querySelectorAll(".role-card")[0];
+    const email = card.querySelectorAll("input")[0].value;
+    const password = card.querySelectorAll("input")[1].value;
+
+    try{
+        await signInWithEmailAndPassword(auth, email, password);
+        alert("Donor Login Successful ✅");
+        window.location.href = "donor-dashboard.html";
+    }
+    catch(error){
+        alert(error.message);
+    }
+};
+
+
+// TAKER LOGIN
+window.takerLogin = async function(){
+
+    const card = document.querySelectorAll(".role-card")[1];
+    const email = card.querySelectorAll("input")[0].value;
+    const password = card.querySelectorAll("input")[1].value;
+
+    try{
+        await signInWithEmailAndPassword(auth, email, password);
+        alert("Taker Login Successful ✅");
+        window.location.href = "taker-dashboard.html";
+    }
+    catch(error){
+        alert(error.message);
+    }
+};
+
+
+// VOLUNTEER LOGIN
+window.volunteerLogin = async function(){
+
+    const card = document.querySelectorAll(".role-card")[2];
+    const email = card.querySelectorAll("input")[0].value;
+    const password = card.querySelectorAll("input")[1].value;
+
+    try{
+        await signInWithEmailAndPassword(auth, email, password);
+        alert("Volunteer Login Successful ✅");
+        window.location.href = "volunteer-dashboard.html";
+    }
+    catch(error){
+        alert(error.message);
+    }
+};
+
+</script>
+
+</body>
+</html>
+```

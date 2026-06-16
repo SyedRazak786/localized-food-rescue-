@@ -1,0 +1,304 @@
+```html id="vol8dash"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Volunteer Dashboard</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+    background:#f5fff6;
+}
+
+.dashboard{
+    padding:120px 8% 50px;
+}
+
+.dashboard-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.dashboard-header h1{
+    color:#27ae60;
+}
+
+.logout-btn{
+    background:#ff7b00;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:25px;
+}
+
+.card-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.08);
+}
+
+.request-card{
+    background:#f8f8f8;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.request-card h3{
+    color:#27ae60;
+}
+
+.request-card p{
+    margin:8px 0;
+}
+
+.action-btns{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:15px;
+}
+
+.accept-btn,
+.update-btn{
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    color:white;
+    cursor:pointer;
+}
+
+.accept-btn{
+    background:#27ae60;
+}
+
+.update-btn{
+    background:#ff7b00;
+}
+
+.reward-box{
+    background:#fff7e8;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.reward-box h3{
+    color:#ff7b00;
+}
+
+.history-item{
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+@media(max-width:991px){
+
+.dashboard-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h1>
+            Welcome Volunteer 👋
+        </h1>
+
+        <a href="index.html"
+        class="logout-btn">
+        Logout
+        </a>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <!-- PICKUP REQUESTS -->
+        <div class="card-box">
+
+            <h2>
+                Pickup Requests
+            </h2>
+
+            <div class="request-card">
+
+                <h3>
+                    Chicken Biryani
+                </h3>
+
+                <p>
+                    Donor:
+                    Hotel Paradise
+                </p>
+
+                <p>
+                    Quantity:
+                    10 Plates
+                </p>
+
+                <p>
+                    Pickup:
+                    Nearby Area
+                </p>
+
+                <p>
+                    Delivery:
+                    Community Center
+                </p>
+
+                <div class="action-btns">
+
+                    <button
+                    class="accept-btn">
+                    Accept Pickup
+                    </button>
+
+                    <button
+                    class="update-btn">
+                    Update Status
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="request-card">
+
+                <h3>
+                    Veg Meals
+                </h3>
+
+                <p>
+                    Donor:
+                    Restaurant Food
+                </p>
+
+                <p>
+                    Quantity:
+                    5 Packs
+                </p>
+
+                <p>
+                    Pickup:
+                    Local Street
+                </p>
+
+                <p>
+                    Delivery:
+                    Shelter Home
+                </p>
+
+                <div class="action-btns">
+
+                    <button
+                    class="accept-btn">
+                    Accept Pickup
+                    </button>
+
+                    <button
+                    class="update-btn">
+                    Update Status
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div>
+
+            <!-- DELIVERY STATUS -->
+            <div class="card-box">
+
+                <h2>
+                    Delivery Tracking
+                </h2>
+
+                <p>
+                    Current Status:
+                    <strong>
+                    On The Way
+                    </strong>
+                </p>
+
+            </div>
+
+            <br>
+
+            <!-- REWARDS -->
+            <div class="reward-box">
+
+                <h3>
+                    Rewards & Badges 🏆
+                </h3>
+
+                <p>
+                    ⭐ Food Hero Badge
+                </p>
+
+                <p>
+                    ⭐ 25 Deliveries Completed
+                </p>
+
+            </div>
+
+            <!-- HISTORY -->
+            <div class="card-box">
+
+                <h2>
+                    Completed Deliveries
+                </h2>
+
+                <div class="history-item">
+                    ✔ Veg Meals Delivered
+                </div>
+
+                <div class="history-item">
+                    ✔ Biryani Delivery Done
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
+```

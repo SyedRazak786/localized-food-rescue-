@@ -1,0 +1,348 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Donor Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+    background:#f5fff6;
+}
+
+.dashboard{
+    padding:120px 8% 50px;
+}
+
+.dashboard-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+}
+
+.dashboard-header h1{
+    color:#27ae60;
+}
+
+.logout-btn{
+    background:#ff7b00;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+.card-box{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.card-box h2{
+    margin-bottom:20px;
+    color:#27ae60;
+}
+
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.submit-btn{
+    width:100%;
+    border:none;
+    padding:15px;
+    background:#27ae60;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.location-btn{
+    width:100%;
+    border:none;
+    padding:15px;
+    background:#ff7b00;
+    color:white;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.history-item{
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.notification{
+    background:#fff7e8;
+    border-left:5px solid orange;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+@media(max-width:991px){
+.dashboard-grid{
+    grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="dashboard">
+
+<!-- HEADER -->
+<div class="dashboard-header">
+    <h1 id="welcomeText">Welcome Donor 👋</h1>
+
+    <a href="login.html" class="logout-btn">Logout</a>
+</div>
+
+<div class="dashboard-grid">
+
+    <!-- DONATION FORM -->
+    <div class="card-box">
+
+        <h2>Donate Food</h2>
+
+        <form id="donationForm">
+
+            <div class="form-group">
+                <input type="text" id="foodName" placeholder="Food Name">
+            </div>
+
+            <div class="form-group">
+                <input type="number" id="quantity" placeholder="Food Quantity">
+            </div>
+
+            <div class="form-group">
+                <select id="category">
+                    <option>Food Category</option>
+                    <option>Rice</option>
+                    <option>Vegetables</option>
+                    <option>Biryani</option>
+                    <option>Snacks</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <select id="type">
+                    <option>Veg / Non-Veg</option>
+                    <option>Veg</option>
+                    <option>Non-Veg</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="expiry" placeholder="Freshness / Expiry Time">
+            </div>
+
+            <div class="form-group">
+                <input type="text" id="address" placeholder="Pickup Address">
+            </div>
+
+            <!-- LOCATION -->
+            <div class="form-group">
+                <input type="text" id="donorLocation" placeholder="Current Location">
+            </div>
+
+            <div class="form-group">
+                <button type="button" class="location-btn" onclick="getLocation()">
+                    Get Current Location
+                </button>
+            </div>
+
+            <div class="form-group">
+                <input type="number" id="pincode" placeholder="Pincode">
+            </div>
+
+            <div class="form-group">
+                <input type="time" id="time">
+            </div>
+
+            <div class="form-group">
+                <input type="number" id="phone" placeholder="Phone Number">
+            </div>
+
+            <div class="form-group">
+                <textarea id="instructions" rows="4" placeholder="Special Instructions"></textarea>
+            </div>
+
+            <button type="button" onclick="submitDonation()" class="submit-btn">
+Donate Now
+</button>
+
+        </form>
+
+    </div>
+
+    <!-- SIDE -->
+    <div>
+
+        <div class="card-box">
+            <h2>Donation History</h2>
+            <div id="historyBox"></div>
+        </div>
+
+        <br>
+
+        <div class="card-box">
+            <h2>Notifications</h2>
+            <div class="notification">Volunteer assigned for pickup.</div>
+            <div class="notification">Food donation successful.</div>
+        </div>
+
+        <br>
+
+        <div class="card-box">
+            <h2>Pickup Tracking</h2>
+            <p>Status: <strong>Volunteer On The Way</strong></p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<script>
+function getLocation(){
+
+    if(navigator.geolocation){
+
+        navigator.geolocation.getCurrentPosition((pos)=>{
+
+            document.getElementById("donorLocation").value =
+            pos.coords.latitude + ", " + pos.coords.longitude;
+
+        },()=>alert("Unable to get location"));
+
+    } else {
+        alert("Geolocation not supported");
+    }
+}
+</script>
+
+<!-- FIREBASE -->
+<script type="module">
+
+import { auth, db } from "./firebase.js";
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+
+import {
+    collection,
+    addDoc,
+    query,
+    where,
+    getDocs
+} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+let userId = null;
+
+// GET USER
+onAuthStateChanged(auth, (user)=>{
+
+    if(user){
+        userId = user.uid;
+        document.getElementById("welcomeText").innerText =
+        "Welcome Donor 👋";
+
+        loadHistory();
+    } else {
+        window.location.href = "login.html";
+    }
+
+});
+
+// SUBMIT DONATION
+window.submitDonation = async function(){
+
+    if(!userId){
+        alert("Login required");
+        return;
+    }
+
+    await addDoc(collection(db,"donations"),{
+        userId,
+        foodName: foodName.value,
+        quantity: quantity.value,
+        category: category.value,
+        type: type.value,
+        expiry: expiry.value,
+        address: address.value,
+        location: donorLocation.value,
+        pincode: pincode.value,
+        time: time.value,
+        phone: phone.value,
+        instructions: instructions.value,
+        status: "pending",
+        createdAt: new Date()
+    });
+
+    alert("Donation Added ✅");
+
+    document.getElementById("donationForm").reset();
+
+    loadHistory();
+};
+
+// LOAD HISTORY
+async function loadHistory(){
+
+    const q = query(collection(db,"donations"), where("userId","==",userId));
+    const snap = await getDocs(q);
+
+    let html = "";
+
+    snap.forEach(doc=>{
+        let d = doc.data();
+
+        html += `
+        <div class="history-item">
+            🍱 ${d.foodName} <br>
+            Quantity: ${d.quantity} <br>
+            Status: ${d.status}
+        </div>`;
+    });
+
+    document.getElementById("historyBox").innerHTML = html;
+}
+
+</script>
+
+</body>
+</html>
+```

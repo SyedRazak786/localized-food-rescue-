@@ -1,0 +1,284 @@
+```html id="adminpanel01"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+    background:#f5fff6;
+}
+
+.dashboard{
+    padding:120px 8% 50px;
+}
+
+.dashboard-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:40px;
+}
+
+.dashboard-header h1{
+    color:#27ae60;
+}
+
+.logout-btn{
+    background:#ff7b00;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    text-decoration:none;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.08);
+}
+
+.stat-card i{
+    font-size:40px;
+    color:#27ae60;
+    margin-bottom:15px;
+}
+
+.management-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:25px;
+}
+
+.card-box{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:
+    0 5px 20px rgba(0,0,0,.08);
+}
+
+.user-item{
+    background:#f4f4f4;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:10px;
+}
+
+.action-btn{
+    border:none;
+    background:#27ae60;
+    color:white;
+    padding:10px 16px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.report-box{
+    margin-top:30px;
+}
+
+@media(max-width:991px){
+
+.management-grid{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+
+        <h1>
+            Admin Dashboard 👨‍💻
+        </h1>
+
+        <a href="index.html"
+        class="logout-btn">
+        Logout
+        </a>
+
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            <h2>150</h2>
+            <p>Donors</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-bowl-food"></i>
+            <h2>320</h2>
+            <p>Takers</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-people-group"></i>
+            <h2>95</h2>
+            <p>Volunteers</p>
+        </div>
+
+        <div class="stat-card">
+            <i class="fa-solid fa-utensils"></i>
+            <h2>780</h2>
+            <p>Meals Saved</p>
+        </div>
+
+    </div>
+
+    <!-- MANAGEMENT -->
+    <div class="management-grid">
+
+        <!-- DONORS -->
+        <div class="card-box">
+
+            <h2>
+                Manage Donors
+            </h2>
+
+            <div class="user-item">
+                Hotel Paradise
+                <br>
+                Donated: 10 Meals
+            </div>
+
+            <div class="user-item">
+                Food Center
+                <br>
+                Donated: 20 Meals
+            </div>
+
+            <button class="action-btn">
+                Manage Donors
+            </button>
+
+        </div>
+
+        <!-- VOLUNTEERS -->
+        <div class="card-box">
+
+            <h2>
+                Manage Volunteers
+            </h2>
+
+            <div class="user-item">
+                John - 15 Deliveries
+            </div>
+
+            <div class="user-item">
+                Ahmed - 20 Deliveries
+            </div>
+
+            <button class="action-btn">
+                Approve Volunteers
+            </button>
+
+        </div>
+
+        <!-- TAKERS -->
+        <div class="card-box">
+
+            <h2>
+                Manage Takers
+            </h2>
+
+            <div class="user-item">
+                Family Request - Approved
+            </div>
+
+            <div class="user-item">
+                Shelter Home - Pending
+            </div>
+
+            <button class="action-btn">
+                Manage Requests
+            </button>
+
+        </div>
+
+        <!-- ANALYTICS -->
+        <div class="card-box">
+
+            <h2>
+                Donation Analytics
+            </h2>
+
+            <p>
+                ✔ Meals Saved: 780
+            </p>
+
+            <p>
+                ✔ Donations Today: 45
+            </p>
+
+            <p>
+                ✔ Volunteers Active: 18
+            </p>
+
+            <button class="action-btn">
+                View Reports
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- REPORTS -->
+    <div class="card-box report-box">
+
+        <h2>
+            Reports Dashboard
+        </h2>
+
+        <p>
+            Monthly Donations Report
+        </p>
+
+        <p>
+            Volunteer Performance Report
+        </p>
+
+        <p>
+            Food Distribution Statistics
+        </p>
+
+    </div>
+
+</section>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
+```
